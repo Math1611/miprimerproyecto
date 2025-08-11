@@ -1,13 +1,107 @@
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+      font-family: Pixelify Sans;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      height: 180vh;
+    max-width: 100%;
+    font-family: "Poppins", sans-serif;
+    background-color: #c5c5c5; 
+    background-image: url(https://i.postimg.cc/KYcLqCb8/fondo-main.png);
+    background-repeat: repeat;
+    background-position: 0 0;
+    background-attachment: scroll;
+  
+    -webkit-animation: bg-scrolling-reverse 5.92s infinite linear;
+    -moz-animation: bg-scrolling-reverse 5.92s infinite linear;
+    -o-animation: bg-scrolling-reverse 5.92s infinite linear;
+    animation: bg-scrolling-reverse 5.92s infinite linear;
+    font-family:Pixelify Sans;
+    }
+
+
+header {
+
+  background-color: #222;
+  color: white;
+  margin-top: 15vh;
+  padding: 1rem;
+  text-align: center;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@media (max-width: 992px){
+
+  
+  header {
+
+    background-color: #222;
+    color: white;
+    margin-top: 11vh;
+    padding: 1rem;
+    text-align: center;
+  }
+
+}
+
+
+@-webkit-keyframes bg-scrolling-reverse {
+  100% {
+    background-position: 100px 100px;
+  }
+}
+@-moz-keyframes bg-scrolling-reverse {
+  100% {
+    background-position: 100px 100px;
+  }
+}
+@-o-keyframes bg-scrolling-reverse {
+  100% {
+    background-position: 100px 100px;
+  }
+}
+@keyframes bg-scrolling-reverse {
+  100% {
+    background-position: 100px 100px;
+  }
+}
+@-webkit-keyframes bg-scrolling {
+  0% {
+    background-position: 100px 100px;
+  }
+}
+@-moz-keyframes bg-scrolling {
+  0% {
+    background-position: 50px 50px;
+  }
+}
+@-o-keyframes bg-scrolling {
+  0% {
+    background-position: 50px 50px;
+  }
+}
+@keyframes bg-scrolling {
+  0% {
+    background-position: 50px 50px;
+  }
+}
+
+main{
+  background-color: #dedede76;
+  border-radius:20px ;
+  max-width: 90%;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+section{
+  margin: 20vh;
+}
+
+
+footer{
+  margin-top: 100vh;
+  background-color: #000;
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  clip-path: polygon(0 0, 100% 20%, 100% 100%, 0% 100%);
 }

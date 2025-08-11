@@ -1,38 +1,467 @@
-.App {
-  text-align: center;
+
+nav{
+    transition: top 0.3s;
+    position: fixed;
+    width: 100%;
+    height: 15vh;
+    background-color: black;
+    display: flex;
+    z-index: 1000;
+    justify-content: space-between;
+    font-family: Pixelify Sans;
+}
+#nav{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    transition: top 0.3s ease-in-out;
+    z-index: 1000;
+}
+.logo_nav{
+    width: 220px;
+    height: 120px;
+    margin: 20px 30px 50px 50px;
+    transition: transform 0.2s ease;
+}
+.logo_nav:hover{
+    transform: scale(1.1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.nav_derecho_links a{
+    text-decoration: none;
+    color: #dfdfdf;
+    font-size: 25px;
+    margin: 5vh ;
+}
+/*menú desplegable*/
+
+
+.menu_desplegable {
+  height: 80px;
+  width: 80px;
+  margin: 40px;
+  transform: rotate(180deg);
+  transition: transform 0.5s ease; 
+  cursor: pointer;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.menu_desplegable.rotado {
+  transform: rotate(0deg); 
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+select{
+    background-color: #000;
+    margin: 5vh 5vh 0vh 5vh;
+    color: #dfdfdf;
+    font-family: Pixelify Sans;
+    font-size: 25px;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+select:hover{
+    background-color: #7a0000c1;
+    color: #ffffff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+option{
+    background-color: #000;
+    color: #dfdfdf;
+    font-family: Pixelify Sans;
+    font-size: 25px;
+    border: none;
+    cursor: pointer;
+}
+@media (max-width: 768px) {
+    select option {
+        background-color: #000;
+        color: #dfdfdf;
+        font-family: Pixelify Sans;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+        margin: 0px 0px 0px 100px;
+    }
+}
+
+
+
+
+
+.nav-toggle {
+    display: none; /* Oculto en desktop */
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 10px; /* Ajusta según sea necesario */
+    position: absolute; /* O relative to nav, dependiendo del layout final */
+    right: 20px; /* Ajusta según sea necesario */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1100; /* Encima de otros elementos del nav */
+}
+
+.hamburger {
+    display: block;
+    position: relative;
+    width: 2em; /* Ancho de la hamburguesa */
+    height: 3px; /* Grosor de las líneas */
+    background: white;
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px; /* Grosor de las líneas */
+    background: white;
+    transition: transform 0.3s ease-in-out, top 0.3s ease-in-out, bottom 0.3s ease-in-out;
+}
+
+.hamburger::before {
+    top: -8px; /* Espacio entre líneas */
+}
+
+.hamburger::after {
+    bottom: -8px; /* Espacio entre líneas */
+}
+
+/* Estado activo para la hamburguesa (cuando el menú está abierto) - se activará con JS */
+.nav-open .hamburger {
+    transform: rotate(45deg);
+    background-color: white; /* O el color que desees para la 'X' */
+}
+
+.nav-open .hamburger::before {
+    top: 0;
+    transform: rotate(90deg);
+}
+
+.nav-open .hamburger::after {
+    bottom: 0;
+    transform: rotate(90deg); /* Esto hará que se fusione con la línea central y la rotación principal */
+}
+
+
+@media (max-width: 992px) {
+    nav {
+        /* Puede que necesites ajustar la altura o el padding aquí */
+        height: auto; /* Altura automática para acomodar el logo y el botón */
+        min-height: 10vh; /* Mantener una altura mínima */
+        padding-top: 10px;
+        padding-bottom: 10px;
+        /* Asegurar que los hijos se puedan alinear correctamente */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav_izquierdo { /* Contenedor del logo */
+        flex-shrink: 0; /* Evitar que el logo se encoja demasiado */
+    }
+
+    .logo_nav {
+        margin: 10px 20px; 
+        width: 180px;
+        height: auto;
+    }
+
+    .nav_derecho {
+        display: none;
+    }
+
+    .nav_derecho_links {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #111;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        z-index: 1000;
+        transform: translateY(-10px);
+        pointer-events: none; 
+    }
+
+    .nav_derecho_links.active {
+        max-height: 300px;
+        opacity: 1;
+        padding: 20px 0;
+        transform: translateY(0);
+        pointer-events: auto;
+        display: flex; 
+    }
+
+    .nav_derecho_links a,
+    .nav_derecho_links select {
+        margin: 15px 0;
+        font-size: 20px; 
+        width: 90%;
+        text-align: center;
+    }
+
+    .nav_derecho_links select {
+        width: 100%;
+        max-width: 200px; 
+        margin: 10px auto;
+        display: block;
+        background-color: rgba(0,0,0,0.2);
+        padding: 5px;
+        font-size: 14px;
+    }
+    select option:hover {
+        background-color: #4d0000;
+    }
+    .nav-toggle {
+        display: block;
+        margin-right: 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/*main*/
+
+
+
+
+
+
+
+
+
+
+
+.product-grid {
+      
+      display: grid;
+      justify-content: center;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .product-card {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .product-card h3 {
+      margin: 0.5rem 0;
+    }
+
+    .product-card p {
+      color: #666;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #e91e63;
+    }
+
+.btn {
+  background-color: #e91e63;
   color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
 }
 
-.App-link {
-  color: #61dafb;
+.btn:hover {
+  background-color: #d81b60;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+
+
+@media (max-width: 992px){
+
+  section{
+  margin: 0;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .product-grid {
+      
+      display: grid;
+      justify-content: center;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .product-card {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .product-card h3 {
+      margin: 0.5rem 0;
+    }
+
+    .product-card p {
+      color: #666;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #e91e63;
+    }
+
+  .btn {
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    border-radius: 4px;
   }
+
+  .btn:hover {
+    background-color: #d81b60;
+  }
+
+
+
+  
+}
+
+
+
+
+
+/*footer*/
+
+
+
+
+
+
+
+.logo-izquierdo-footer{
+    display: flex;
+}
+.logo-izquierdo-footer img{
+    width: 350px;
+    height: 180px;
+    margin: 30vh 30px 50px 20vh;
+    transition: transform 0.2s ease;
+}
+.logo-centro-footer{ 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: #fff 2px solid;
+    margin: 5vh 50vh 0vh 50vh;
+  }
+.logo-centro-footer a{
+    text-decoration: none;
+    color: #dfdfdf;
+    font-size: 25px;
+    margin: 5vh 5vh 5vh 5vh;
+    transform: transform 0.2s ease;
+  }
+.logo-centro-footer a:hover{
+    color: #7a0000c1;
+    transform: translateY(5px);
+    transition: color 0.3s ease;
+}
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #646464;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.top{
+    height: 80px;
+    transition: transform 0.4s ease;
+}
+
+.top:hover{
+    transform: translateY(-5px);
+}
+
+.scroll-to-top:hover {
+    background-color: #767676;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+@media (max-width: 768px) {
+    /* Footer */
+    footer {
+        clip-path: none; 
+        height: auto; 
+        padding: 30px 0;
+    }
+    .logo-izquierdo-footer {
+        justify-content: center; 
+        margin-bottom: 20px;
+    }
+    .logo-izquierdo-footer img {
+        width: 200px; 
+        height: auto;
+        margin: 0; 
+    }
+    .logo-centro-footer {
+        margin: 0 5% 20px 5%; 
+        width: 90%;
+        padding-bottom: 20px; 
+    }
+    .nav-footer { 
+        flex-direction: column; 
+        align-items: center;
+    }
+    .nav-footer a {
+        margin: 10px 10px; 
+        font-size: 20px;
+    }
 }
